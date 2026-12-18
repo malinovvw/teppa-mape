@@ -1,0 +1,20 @@
+{
+  "verified": "2026-12-18",
+  "name": "Teppa&Mape",
+  "listing": "https://yandex.ru/maps/org/teppa_mape/106854319655/",
+  "menu": "https://yandex.ru/maps/org/teppa_mape/106854319655/menu/",
+  "menuPublisher": "Представитель организации",
+  "menuUpdated": "30 сентября",
+  "phone": "+7 (980) 133-22-25",
+  "address": "Москва, район Коммунарка, проспект Куприна, 1, корпус 1",
+  "schedule": {"monday":"11:00–23:00","tuesday":"11:00–23:00","wednesday":"11:00–23:00","thursday":"11:00–23:00","friday":"11:00–23:00","saturday":"11:00–23:00","sunday":"11:00–23:00"},
+  "dishes": [
+    {"sourceName":"Тар тар тунец","displayName":"Тартар из тунца","priceRUB":850,"weightG":180,"photo":"assets/tuna.webp","source":"https://avatars.mds.yandex.net/get-sprav-products/20222640/2a000001a0d99129cacafef06b970f90d403/orig"},
+    {"sourceName":"Тар тар лосось","displayName":"Тартар из лосося","priceRUB":890,"weightG":137,"photo":"assets/salmon.webp","source":"https://avatars.mds.yandex.net/get-sprav-products/19300642/2a000001a0f2a2ea27a33f54543157855a34/orig"},
+    {"sourceName":"Тар тар говядина","displayName":"Тартар из говядины","priceRUB":950,"weightG":120,"photo":"assets/beef.webp","source":"https://avatars.mds.yandex.net/get-sprav-products/19300642/2a000001a0f2a965f669dcf156e07c566fd9/orig"},
+    {"sourceName":"Карпаччо из лосося","priceRUB":1350,"weightG":184,"photo":"assets/salmon-carpaccio.webp","source":"https://avatars.mds.yandex.net/get-sprav-products/19300642/2a000001a0f2f21b90b25c47e1cc2742d32a/M_height"},
+    {"sourceName":"Карпаччо из говядины","priceRUB":1150,"weightG":165,"photo":"assets/beef-carpaccio.webp","source":"https://avatars.mds.yandex.net/get-sprav-products/20340178/2a000001a0f2f350974299880561e0b69621/M_height"}
+  ],
+  "excluded": "Visitor photographs and reviews; automated listing summary; claims about cuisine, delivery, reservations systems or children's facilities not confirmed by business-published information. No generated images or fictional testimonials.",
+  "template": "Existing My Ryadom/FUTURON business sites: hero, photo/menu section, FAQ, contacts; rebuilt styling under supplied Unslop instructions."
+}
