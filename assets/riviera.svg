@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 458 182" fill="none" stroke="#812e28" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="shade" width="4.3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+ <path d="M0 0v3" stroke-width="1.6"/>
+ </pattern>
+ <pattern id="ripples" width="33" height="9.5" patternUnits="userSpaceOnUse">
+ <path d="M0 3h7l3-1h6m2 1h5m5 0h5M5 8h4m4-1h8l2 .8h5" stroke-width="1.2"/>
+ </pattern>
+ <g id="tree"><path d="M0 4v-25M-1 0Q-8-4-4-19L-5-21Q-3-31 0-48Q2-45 2-36Q7-18 5-15Q8-4 0 0" fill="#812e28"/><path d="M-2-5v-8l1-8M0-26v-6" stroke="#fff4e0" stroke-width="1.35"/></g>
+ <g id="villa">
+ <path d="M0 2v-18l10-7 11 7V2M0-16l-2 .4L9-24l20 .8 10 8-18-.8M10-23l10 7" fill="#fff7e8"/>
+ <path d="M21-16l16 1V2H21z" fill="url(#shade)"/>
+ <path d="M10-22l11 6h15l-7-6zM5-13h2v4H5zm9 0h2v4h-2zm-6 14v-5q2-4 4 0v5m14-13v5m6-4v4" fill="#812e28"/>
+ </g>
+ <g id="gull"><path d="M0 0q6-1 10 5 2-7 10-8l-1 1q-5 0-9 9Q5 1 0 0Z" fill="#812e28" stroke-width=".6"/></g>
+</defs>
+<!-- A hazy mountain ridge and early sun -->
+<g stroke-width="1.35">
+ <circle cx="238" cy="68" r="20.5"/>
+ <path d="M220 77q12 1 24 0m-20 4h27m-22 4h16m-25-12 11 .4 24-.4"/>
+ <path d="M238 40V18m0-4v-4m-5 31-2-9m-4 11-10-25m6 27-9-13m5 16-15-14m-1-2-5-4m17 24-9-6m7 11-17-7m15 12-10-2m10 8h-24m24 5-11 3m13 2-14 6m44-43 2-10m3 12 10-23m-6 25 8-12m-5 16 19-17m-15 21 9-5m-6 10 25-11m-23 16 12-2m-11 8 20 .5m-21 4 11 2m-13 3 12 6"/>
+ <path d="M143 103q16-10 23-10l10-7 8 2 11-4 8 1 23 14 8 .5 11 6 14-6 9 2 16-7 7 3 13-7 11 2 7-5 6 2 21-14 9 1 10-6 13-2 12 5 9 2 18 15"/>
+ <path d="M348 91q12-9 21-9l7-5 11-5 6 3M370 84l12-6 10 2m-59 15 13-9 10-4m-66 19 13-5 7 1 9-4m-158 7 17-11 7 1m11-2 12 8 9 2 8 6m-61-4 10-2 13-4 15 2 13 8"/>
+ <path d="M255 109l23-5 8 1 8-4 19 3 9-6 18-3 15-7 5 .4 6-2 12 1 7-4 13-3 7 2 8 2 11 9 9 3 6 5M341 105l14-4 9-6 12 1 11-5 10 1 3-2 7 1 5 4 9 .6 10 6"/>
+ <path d="M366 107l10-5 15-3 6 2 12-1 10 3 9 1 6 4m-38-11 13-2 12 4M167 111q39-1 76 .6l89-.6m10 0h46l18-.8 33 2"/>
+</g>
+<path d="M271 111l27-7 7 .3 20-5 10-1 8 3 12-4 20-3 12-4 11 2 10 6 18 5 8 6-39-5-36 5zM155 103l18-6 13 1 8-2 29 14-46 1z" fill="url(#shade)" stroke="none"/>
+<use xlink:href="#gull" transform="translate(166 48) rotate(-8)"/>
+<use xlink:href="#gull" transform="translate(187 61) scale(.7)"/>
+<use xlink:href="#gull" transform="translate(301 42) scale(.9) rotate(12)"/>
+<use xlink:href="#gull" transform="translate(322 30) scale(.6)"/>
+<!-- The village -->
+<use xlink:href="#tree" transform="translate(75 83) scale(.84 1.18)"/>
+<use xlink:href="#tree" transform="translate(86 84) scale(.8 .95)"/>
+<use xlink:href="#tree" transform="translate(51 89) scale(.85 .92)"/>
+<use xlink:href="#tree" transform="translate(62 91) scale(.8 .68)"/>
+<path d="M132 76V46h-2l1-3 4-2q0-9 6-13 6 5 6 13l4 2 .3 3h-2v30z" fill="#fff7e8"/>
+<path d="M141 28V18m-3 4h6m-3 8-3 11m6-9 1 9m-11 0h13m-15 4h18m-18 12h17m-16 3h16m-4 1v12m-9-10h3v4h-3zm0-9v-4q2-4 3 0v4zm8 0v-4q2-4 3 0v4z" fill="#812e28"/>
+<use xlink:href="#villa" transform="translate(116 84) scale(.86)"/>
+<use xlink:href="#villa" transform="translate(90 80) scale(.91)"/>
+<use xlink:href="#tree" transform="translate(159 96) scale(.8 .76)"/>
+<use xlink:href="#tree" transform="translate(169 96) scale(.65 .6)"/>
+<use xlink:href="#villa" transform="translate(174 103) scale(.78)"/>
+<path d="M29 95q-2-5 6-6-2-8 9-5 2-6 10-4 2-5 11 1 5-6 13-4 6-6 14-3 7-1 10 6l13-1 16 3 14 2 21 11 33 9 7 7-145-2Z" fill="url(#shade)"/>
+<use xlink:href="#villa" transform="translate(61 104) scale(1.02 .95)"/>
+<use xlink:href="#villa" transform="translate(111 106) scale(-1.04 1.02)"/>
+<use xlink:href="#villa" transform="translate(121 107) scale(1.13)"/>
+<use xlink:href="#villa" transform="translate(146 111) scale(.75 .83)"/>
+<use xlink:href="#villa" transform="translate(187 116) scale(.65)"/>
+<!-- Rock face and piers -->
+<path d="M8 121l9-10 5-4 1-4 11-3 14-4 9 2 3 4 12-.5 4 2 12-1 6 2 16 .3 7-1 11 5 10-1 10 3 18-1 8 3 14 .5 9 6 16 .4 5 5 7 .5 4 3-68 1-29-3-28 4-20 1-10 4-22 4-20-4" fill="#fff7e8"/>
+<path d="M15 122l16-18 16-7-4 8-7 5-11 11 22-10 11-9 10 1-7 9 13-6 15-3-6 9-10 7 13-3 12-11 12 2-5 6-8 10 16-11 5-7 11 4 1 6 6 2 5-7 5 3 6 12 4-11 8 .5 5 9 7-9 19 3 6 5 13 .3 11 5-94-.2-32 3-18 2-14 5-29-2z" stroke="none" fill="url(#shade)"/>
+<path d="M22 124l16-11 9-4 5-6m-20 24 15-10 10-7m2 16 6-9 15-8m3 14 8-10 5-4m2 16 12-12 1-5m10 15 4-10 4 5m5 7 6-10 3-2 4 12m10-2 4-6 4 7m13-3 4-2 4 5m2-2 12 2 4 2"/>
+<path d="M28 134l16-3 19 1 13-6 8 2 13-5 10 3 7-2 10 1 12 6 13-4 11 1 10 5 9-1 10 4h-44l-9-1-13 4-10-1-18 3-30 1-15-3-12 .5z" fill="url(#shade)"/>
+<!-- Sea -->
+<path d="M5 145l22-6 26 5 67-4 58-3 45-10-16-12 75-1 70-2 65 3 36 13-11 10-27 4-18 8-51 9-42 2-64 14-70-5-24-6-79-6z" stroke="none" fill="url(#ripples)"/>
+<g stroke-width="1.8">
+<path d="M9 141h17l5 2h13m38 3h21l4-1 39-2m-111 6h17l10 3h22m29 1 15-1 11 2h14m-59 4 14 1h21m18 4 21-1 16 2h17m-32-14h14l13-1h27l6 1h12m-45-8 19 1 7-2 28 1m-15-9h20l5 1 15-1m-61 25h23m-17 10h13l6 2 24-2m-40 7h15m13 0 14-1m-7-12h14l12-2h10m-49-39h17l8-1 15 .6m19-6h10m-56 1h10m134 1 41-1m8 0h12m-62 8h30l9-1 12 1h14m-45 8h23m4-1h17m-67 13 18-2 19 1m-79 9h15l9-2 14 .5m-59 7h10l4-1h14m-48 5h16"/>
+</g>
+<!-- A lateen sail -->
+<path d="M276 132q33 2 81-3-7 8-15 10l-49 2q-10-1-17-9z" fill="#812e28"/>
+<path d="M283 135q27 3 65-2" stroke="#fff7e8"/>
+<path d="M312 133V63m-3 6h7m-3-5 13 3-13 3z"/>
+<path d="M308 72q-8 29-29 55l29 2zM316 68q26 30 30 56l-30 4z" fill="#fff7e8" stroke-width="2"/>
+<path d="M317 75q18 24 24 47l-24 3m-12-36q-6 19-19 35l19 2m24-33-10-13 1 43m-20 .5 5-21"/>
+<path d="M317 112l18-8 6 18-24 4zM287 124l17-19 1 20z" fill="url(#shade)" stroke="none"/>
+<path d="M295 144h18l7-1h20m-57 3h13l3 2 22-1m-18 5h8l8-1h11m-24 5h12m-5-21 1-5m-10 2 2-3"/>
+</svg>

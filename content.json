@@ -1,0 +1,135 @@
+{
+  "lang": "ru",
+  "brand": {
+    "name": "Terra & Mari",
+    "descriptor": "Ресторан в Коммунарке",
+    "emblem": "assets/scallop.svg",
+    "art": "assets/riviera.svg"
+  },
+  "venue": {
+    "city": "Москва",
+    "district": "Коммунарка",
+    "street": "Проспект Куприна, 1, корпус 1",
+    "shortStreet": "Проспект Куприна, 1, к. 1",
+    "hours": "Ежедневно, 11:00–23:00",
+    "phone": "+7 (980) 133-22-25",
+    "mapUrl": "https://yandex.ru/maps/org/teppa_mape/106854319655/",
+    "mapImage": "assets/neighborhood.svg",
+    "mapCredit": "© OpenStreetMap contributors",
+    "mapCreditUrl": "https://www.openstreetmap.org/copyright",
+    "bookingUrl": null,
+    "bookingNote": "Позвоните в ресторан, чтобы уточнить наличие свободных столиков. Назовите дату, время и количество гостей."
+  },
+  "menu": {
+    "source": "https://yandex.ru/maps/org/teppa_mape/106854319655/menu/",
+    "sourceLabel": "Меню в Яндекс Картах",
+    "note": "Цены и наличие блюд уточняйте в ресторане.",
+    "currency": "₽",
+    "categories": {
+      "tartare": "Тартары",
+      "carpaccio": "Карпаччо"
+    },
+    "featured": [
+      "tuna",
+      "beef",
+      "salmon",
+      "beef-carpaccio",
+      "salmon-carpaccio"
+    ],
+    "dishes": [
+      {
+        "id": "salmon",
+        "name": "Тартар из лосося",
+        "category": "tartare",
+        "detail": "С огурцом, яблоком и красной икрой",
+        "price": 890,
+        "portion": "137 г",
+        "photo": {
+          "file": "assets/salmon.webp",
+          "small": "assets/salmon-sm.webp",
+          "width": 1448,
+          "height": 1086,
+          "position": "50% 50%"
+        }
+      },
+      {
+        "id": "tuna",
+        "name": "Тартар из тунца",
+        "category": "tartare",
+        "detail": "С авокадо, лаймом и соусом из манго и маракуйи",
+        "price": 850,
+        "portion": "180 г",
+        "photo": {
+          "file": "assets/tuna.webp",
+          "small": "assets/tuna-sm.webp",
+          "width": 1004,
+          "height": 1500,
+          "position": "50% 52%"
+        }
+      },
+      {
+        "id": "beef",
+        "name": "Тартар из говядины",
+        "category": "tartare",
+        "detail": "С картофельными чипсами",
+        "price": 950,
+        "portion": "120 г",
+        "photo": {
+          "file": "assets/beef.webp",
+          "small": "assets/beef-sm.webp",
+          "width": 1448,
+          "height": 1086,
+          "position": "50% 50%"
+        }
+      },
+      {
+        "id": "salmon-carpaccio",
+        "name": "Карпаччо из лосося",
+        "category": "carpaccio",
+        "detail": "",
+        "price": 1350,
+        "portion": "184 г",
+        "photo": {
+          "file": "assets/salmon-carpaccio.webp",
+          "small": "assets/salmon-carpaccio-sm.webp",
+          "width": 1672,
+          "height": 940,
+          "position": "50% 50%"
+        }
+      },
+      {
+        "id": "beef-carpaccio",
+        "name": "Карпаччо из говядины",
+        "category": "carpaccio",
+        "detail": "",
+        "price": 1150,
+        "portion": "165 г",
+        "photo": {
+          "file": "assets/beef-carpaccio.webp",
+          "small": "assets/beef-carpaccio-sm.webp",
+          "width": 1024,
+          "height": 1536,
+          "position": "50% 51%"
+        }
+      }
+    ]
+  },
+  "labels": {
+    "menu": "Меню",
+    "menuHeading": "Из меню",
+    "menuAction": "Смотреть меню",
+    "all": "Все закуски",
+    "booking": "Бронирование",
+    "reserve": "Забронировать стол",
+    "contacts": "Контакты",
+    "directions": "Открыть в Яндекс Картах",
+    "call": "Позвонить",
+    "copyPhone": "Скопировать номер",
+    "copyAddress": "Скопировать адрес",
+    "copied": "Скопировано",
+    "copyFallback": "Скопируйте текст вручную",
+    "previous": "Предыдущее блюдо",
+    "next": "Следующее блюдо",
+    "close": "Закрыть"
+  }
+}

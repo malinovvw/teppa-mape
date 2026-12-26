@@ -1,0 +1,26 @@
+:root {
+  --paper: #fcf7ed;
+  --paper-deep: #f5ecdc;
+  --ink: #321e19;
+  --wine: #79251f;
+  --wine-dark: #581812;
+  --muted: #715b50;
+  --hairline: rgba(106, 49, 32, .24);
+  --light: #fffaf1;
+  --focus: #136b78;
+  --display: "Cormorant Garamond", "Times New Roman", serif;
+  --body: "Manrope", "Segoe UI", sans-serif;
+  --title: clamp(3.125rem, 5.5vw, 6rem);
+  --control: .9375rem;
+  --fine: .875rem;
+  --gutter: clamp(1.25rem, 4vw, 5.625rem);
+  --wrap: 94rem;
+  --unit: .5rem;
+  --space: clamp(3.25rem, 6.3vw, 7rem);
+  --radius: 100rem;
+  --bar: 4.25rem;
+  --ease: 220ms ease;
+}
+@media(min-width:900px) {
+  :root { --bar: clamp(5rem, 6.2vw, 6.125rem) }
+}
