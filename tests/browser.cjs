@@ -8,7 +8,7 @@ const base='http://127.0.0.1:'+(process.env.PORT||4173)+'/'
 const results={screens:[],accessibility:[],errors:[]}
 
 async function accessibility(p,mode) {
-  await p.addScriptTag({content:axe.source})
+  if (!await p.evaluate(()=>Boolean(window.axe))) await p.evaluate(axe.source)
   const issues=await p.evaluate(async()=>{
     const result=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
     return {pass:result.passes.length,violations:result.violations.map(v=>[v.id,v.nodes.map(n=>[n.target,n.failureSummary])])}
@@ -106,7 +106,8 @@ async function screen(browser,width,height) {
       assert(await at('#primary').isVisible())
       await shot('navigation')
       if(width===390) {
-        await p.touchscreen.tap(155,345)
+        const navBox=await at('#primary').boundingBox()
+        await p.touchscreen.tap(155,navBox.y+navBox.height+24)
         assert(!await at('#primary').isVisible())
         assert(!await at('#reservation').isVisible())
         await at('.nav-toggle').focus()
@@ -170,6 +171,26 @@ async function screen(browser,width,height) {
     await click('.brand-home')
     assert(p.url().endsWith('#top'))
     assert.equal(await p.evaluate(()=>window.scrollY),0)
+    if(mobile) await click('.nav-toggle')
+    await click('#primary a[href="reviews.html"]')
+    await p.waitForURL(base+'reviews.html')
+    await p.evaluate(()=>document.fonts.ready.then(()=>true))
+    assert.equal(await at('.reviews .review').count(),data.reviews.items.length)
+    assert.equal(await at('.stars svg').count(),data.reviews.items.length*5)
+    assert.equal(await at('.guest-intro .inline').getAttribute('href'),data.reviews.source)
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth))
+    assert.equal(await at('meta[http-equiv="Content-Security-Policy"]').count(),1)
+    assert.equal(await at('script:not([src]),[style]').count(),0)
+    if(full){
+      await p.screenshot({path:'work/qa/'+size+'-reviews.png',fullPage:true})
+      await accessibility(p,size+' reviews')
+    }
+    await click('.guest-end [data-book]')
+    assert(await at('#reservation').isVisible())
+    await p.keyboard.press('Escape')
+    await click('.guest-end .secondary')
+    await p.waitForURL(base+'#menu')
+    assert(await at('#menu-title').isVisible())
     await p.locator('h1').evaluate(el=>el.textContent='Большой ресторан с очень длинным названием')
     assert(await p.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth))
     results.screens.push(size)
@@ -194,6 +215,8 @@ async function run(){
     assert(await p.locator('#primary').isVisible())
     assert.equal(await p.locator('.dish:visible').count(),menu.dishes.length)
     assert((await p.locator('.identity .primary').getAttribute('href')).startsWith('tel:'))
+    await p.locator('#primary a[href="reviews.html"]').click()
+    assert.equal(await p.locator('.review').count(),data.reviews.items.length)
     assert.equal((await p.request.get(base+'content.json')).status(),404)
     assert.equal((await p.request.get(base+'work/preview.log')).status(),404)
     console.log('PASS HTML fallback and private files')

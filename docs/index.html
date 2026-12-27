@@ -2,6 +2,8 @@
 <html lang="ru" class="no-js">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terra &amp; Mari — ресторан в Коммунарке</title>
   <meta name="description" content="Terra &amp; Mari. Москва, Проспект Куприна, 1, корпус 1. Ежедневно, 11:00–23:00. Меню, бронирование и контакты. +7 (980) 133-22-25.">
@@ -15,6 +17,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="crops.css">
   <script src="site.js" defer></script>
 </head>
 <body id="top">
@@ -27,6 +30,7 @@
       <nav id="primary" aria-label="Основная навигация">
         <a href="#menu">Меню</a>
         <a class="nav-reserve" href="tel:+79801332225" data-book aria-haspopup="dialog">Бронирование</a>
+        <a href="reviews.html">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
       <a href="tel:+79801332225" class="direct-line" aria-label="Позвонить +7 (980) 133-22-25"><svg class="icon icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.3 3.2c-.4-.8-1-1-1.9-.7L3.2 3.6C1.1 4.7 2.4 10.2 7.9 16s11.1 6.8 12.4 4.5l1-2.1q.6-1.4-.7-2l-4.1-2.1c-.7-.4-1.3-.3-1.8.4l-1.5 1.8a17.6 17.6 0 0 1-5.8-5.9l1.8-1.4q1.1-.7.4-1.9Z"/></svg><span>+7 (980) 133-22-25</span></a>
@@ -46,23 +50,23 @@
     <div class="gallery" aria-label="Фотографии блюд" role="region" aria-roledescription="Карусель">
     <div aria-live="polite" aria-atomic="true">
     <figure class="frame" data-slide >
-      <img src="assets/tuna.webp" srcset="assets/tuna-sm.webp 680w, assets/tuna.webp 1004w" sizes="(min-width: 900px) 50vw, 100vw" width="1004" height="1500" style="object-position:50% 52%" alt="" fetchpriority="high">
+      <img class="crop-tuna" src="assets/tuna.webp" srcset="assets/tuna-sm.webp 680w, assets/tuna.webp 1004w" sizes="(min-width: 900px) 50vw, 100vw" width="1004" height="1500" alt="" fetchpriority="high">
       <figcaption><a href="#dish-tuna" data-dish="tuna">Тартар из тунца</a></figcaption>
     </figure>
     <figure class="frame" data-slide hidden>
-      <img src="assets/beef.webp" srcset="assets/beef-sm.webp 680w, assets/beef.webp 1448w" sizes="(min-width: 900px) 50vw, 100vw" width="1448" height="1086" style="object-position:50% 50%" alt="" loading="lazy" decoding="async">
+      <img class="crop-beef" src="assets/beef.webp" srcset="assets/beef-sm.webp 680w, assets/beef.webp 1448w" sizes="(min-width: 900px) 50vw, 100vw" width="1448" height="1086" alt="" loading="lazy" decoding="async">
       <figcaption><a href="#dish-beef" data-dish="beef">Тартар из говядины</a></figcaption>
     </figure>
     <figure class="frame" data-slide hidden>
-      <img src="assets/salmon.webp" srcset="assets/salmon-sm.webp 680w, assets/salmon.webp 1448w" sizes="(min-width: 900px) 50vw, 100vw" width="1448" height="1086" style="object-position:50% 50%" alt="" loading="lazy" decoding="async">
+      <img class="crop-salmon" src="assets/salmon.webp" srcset="assets/salmon-sm.webp 680w, assets/salmon.webp 1448w" sizes="(min-width: 900px) 50vw, 100vw" width="1448" height="1086" alt="" loading="lazy" decoding="async">
       <figcaption><a href="#dish-salmon" data-dish="salmon">Тартар из лосося</a></figcaption>
     </figure>
     <figure class="frame" data-slide hidden>
-      <img src="assets/beef-carpaccio.webp" srcset="assets/beef-carpaccio-sm.webp 680w, assets/beef-carpaccio.webp 1024w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="1536" style="object-position:50% 51%" alt="" loading="lazy" decoding="async">
+      <img class="crop-beef-carpaccio" src="assets/beef-carpaccio.webp" srcset="assets/beef-carpaccio-sm.webp 680w, assets/beef-carpaccio.webp 1024w" sizes="(min-width: 900px) 50vw, 100vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
       <figcaption><a href="#dish-beef-carpaccio" data-dish="beef-carpaccio">Карпаччо из говядины</a></figcaption>
     </figure>
     <figure class="frame" data-slide hidden>
-      <img src="assets/salmon-carpaccio.webp" srcset="assets/salmon-carpaccio-sm.webp 680w, assets/salmon-carpaccio.webp 1672w" sizes="(min-width: 900px) 50vw, 100vw" width="1672" height="940" style="object-position:50% 50%" alt="" loading="lazy" decoding="async">
+      <img class="crop-salmon-carpaccio" src="assets/salmon-carpaccio.webp" srcset="assets/salmon-carpaccio-sm.webp 680w, assets/salmon-carpaccio.webp 1672w" sizes="(min-width: 900px) 50vw, 100vw" width="1672" height="940" alt="" loading="lazy" decoding="async">
       <figcaption><a href="#dish-salmon-carpaccio" data-dish="salmon-carpaccio">Карпаччо из лосося</a></figcaption>
     </figure></div><div class="pager">
     <button class="circle" data-move="-1" aria-label="Предыдущее блюдо"><svg class="icon icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -85,7 +89,7 @@
     </div>
     <ul class="catalogue"><li class="dish" id="dish-salmon" data-type="tartare">
     <a class="dish-link" href="https://yandex.ru/maps/org/teppa_mape/106854319655/menu/" target="_blank" rel="noopener noreferrer" data-dish="salmon" aria-haspopup="dialog">
-      <div class="shot"><img src="assets/salmon.webp" srcset="assets/salmon-sm.webp 680w, assets/salmon.webp 1448w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1448" height="1086" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+      <div class="shot"><img class="crop-salmon" src="assets/salmon.webp" srcset="assets/salmon-sm.webp 680w, assets/salmon.webp 1448w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1448" height="1086" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
       <div class="dish-copy">
         <h3>Тартар из лосося</h3>
         <span class="price">890&nbsp;₽</span>
@@ -108,7 +112,7 @@
     </template>
   </li><li class="dish" id="dish-tuna" data-type="tartare">
     <a class="dish-link" href="https://yandex.ru/maps/org/teppa_mape/106854319655/menu/" target="_blank" rel="noopener noreferrer" data-dish="tuna" aria-haspopup="dialog">
-      <div class="shot"><img src="assets/tuna.webp" srcset="assets/tuna-sm.webp 680w, assets/tuna.webp 1004w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1004" height="1500" style="object-position:50% 52%" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+      <div class="shot"><img class="crop-tuna" src="assets/tuna.webp" srcset="assets/tuna-sm.webp 680w, assets/tuna.webp 1004w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1004" height="1500" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
       <div class="dish-copy">
         <h3>Тартар из тунца</h3>
         <span class="price">850&nbsp;₽</span>
@@ -131,7 +135,7 @@
     </template>
   </li><li class="dish" id="dish-beef" data-type="tartare">
     <a class="dish-link" href="https://yandex.ru/maps/org/teppa_mape/106854319655/menu/" target="_blank" rel="noopener noreferrer" data-dish="beef" aria-haspopup="dialog">
-      <div class="shot"><img src="assets/beef.webp" srcset="assets/beef-sm.webp 680w, assets/beef.webp 1448w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1448" height="1086" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+      <div class="shot"><img class="crop-beef" src="assets/beef.webp" srcset="assets/beef-sm.webp 680w, assets/beef.webp 1448w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1448" height="1086" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
       <div class="dish-copy">
         <h3>Тартар из говядины</h3>
         <span class="price">950&nbsp;₽</span>
@@ -154,7 +158,7 @@
     </template>
   </li><li class="dish" id="dish-salmon-carpaccio" data-type="carpaccio">
     <a class="dish-link" href="https://yandex.ru/maps/org/teppa_mape/106854319655/menu/" target="_blank" rel="noopener noreferrer" data-dish="salmon-carpaccio" aria-haspopup="dialog">
-      <div class="shot"><img src="assets/salmon-carpaccio.webp" srcset="assets/salmon-carpaccio-sm.webp 680w, assets/salmon-carpaccio.webp 1672w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1672" height="940" style="object-position:50% 50%" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+      <div class="shot"><img class="crop-salmon-carpaccio" src="assets/salmon-carpaccio.webp" srcset="assets/salmon-carpaccio-sm.webp 680w, assets/salmon-carpaccio.webp 1672w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1672" height="940" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
       <div class="dish-copy">
         <h3>Карпаччо из лосося</h3>
         <span class="price">1 350&nbsp;₽</span>
@@ -177,7 +181,7 @@
     </template>
   </li><li class="dish" id="dish-beef-carpaccio" data-type="carpaccio">
     <a class="dish-link" href="https://yandex.ru/maps/org/teppa_mape/106854319655/menu/" target="_blank" rel="noopener noreferrer" data-dish="beef-carpaccio" aria-haspopup="dialog">
-      <div class="shot"><img src="assets/beef-carpaccio.webp" srcset="assets/beef-carpaccio-sm.webp 680w, assets/beef-carpaccio.webp 1024w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1024" height="1536" style="object-position:50% 51%" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
+      <div class="shot"><img class="crop-beef-carpaccio" src="assets/beef-carpaccio.webp" srcset="assets/beef-carpaccio-sm.webp 680w, assets/beef-carpaccio.webp 1024w" sizes="(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw" width="1024" height="1536" alt="" loading="lazy" decoding="async"><span class="circle zoom"><svg class="icon icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span></div>
       <div class="dish-copy">
         <h3>Карпаччо из говядины</h3>
         <span class="price">1 150&nbsp;₽</span>
@@ -229,7 +233,7 @@
   </main>
   <footer><div class="wrap base">
     <a href="#top" class="signature" aria-label="Terra &amp; Mari — на главную"><img class="emblem" width="56" height="47" src="assets/scallop.svg" alt=""><span>Terra<i> &amp; </i>Mari</span></a>
-    <a href="#menu">Меню</a><a href="#contacts">Контакты</a>
+    <a href="#menu">Меню</a><a href="reviews.html">Отзывы</a><a href="#contacts">Контакты</a>
     <a href="#top">Наверх</a>
   </div></footer>
   <dialog class="booking" id="reservation" aria-labelledby="book-title" aria-describedby="book-note">

@@ -149,8 +149,8 @@ function copyActions() {
 
 navigation()
 $$('dialog').forEach(setupDialog)
-gallery()
-menu()
+if ($('.gallery')) gallery()
+if ($('.viewer')) menu()
 reservations()
 copyActions()
 document.documentElement.classList.remove('no-js')

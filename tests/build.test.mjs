@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {render, validate} from '../build.mjs'
+import {render, validate, publicFiles} from '../build.mjs'
 
 const original = JSON.parse(readFileSync(new URL('../content.json', import.meta.url), 'utf8'))
 const fixture = () => structuredClone(original)
@@ -71,15 +71,36 @@ test('online booking replaces the phone dialog and preserves direct contact', ()
 test('directions stay available when the optional map image is omitted', () => {
   const data = fixture()
   delete data.venue.mapImage
+  delete data.reviews
   data.venue.mapUrl = 'https://example.org/directions'
   const html = render(data)
   assert.doesNotMatch(html, /class="map-link"|class="credit"/)
   assert.ok(html.includes(`href="${data.venue.mapUrl}"`))
 })
 
+test('review text is escaped and only the branch feed is linked',()=>{
+  const data = fixture()
+  data.reviews.items[0].quote='A & B <C>'
+  const html=render(data,'reviews')
+  assert.ok(html.includes('A &amp; B &lt;C&gt;'))
+  assert.ok(html.includes('href="'+data.venue.mapUrl+'reviews/"'))
+  assert.ok(!html.includes('class="gallery"'))
+  assert.ok(html.includes('aria-current="page"'))
+})
+
+test('the public file list excludes working data and source files',()=>{
+  const files=publicFiles(fixture())
+  for(const name of ['index.html','reviews.html','crops.css','site.js']) assert(files.has(name))
+  for(const name of ['content.json','sources.json','build.mjs','work/ym-widget.html','serve.mjs']) assert(!files.has(name))
+})
+
 for (const [problem, change] of Object.entries({
   'missing language': d => delete d.lang,
   'missing label': d => delete d.labels.reserve,
+  'review for a different venue': d => d.reviews.source='https://yandex.ru/maps/org/other/123/reviews/',
+  'non-five-star review': d => d.reviews.items[0].rating=4,
+  'unknown review rating': d => delete d.reviews.items[0].rating,
+  'URL with user information': d => d.menu.source='https://editor@example.org/menu',
   'missing menu note': d => delete d.menu.note,
   'empty brand name': d => { d.brand.name = ' ' },
   'bad phone': d => { d.venue.phone = '123' },

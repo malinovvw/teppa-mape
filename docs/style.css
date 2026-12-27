@@ -46,7 +46,7 @@ h3 { font-size:clamp(1.7rem,2.1vw,2.25rem); line-height:1.04; letter-spacing:-.0
   .expanded #primary { position:absolute; z-index:1; top:100%; left:0; right:0; max-height:calc(100dvh - var(--bar)); overflow:auto; background:var(--paper); border-block:1px solid var(--hairline); padding:1rem var(--gutter) 1.5rem; display:grid; gap:0 }
   .expanded #primary a { padding:.85rem 0; font-size:1.1rem }
   .expanded #primary a+a { border-top:1px solid var(--hairline) }
-  .no-js #primary { display:flex; grid-column:1/4; grid-row:2; justify-content:center; font-size:.875rem; gap:1rem }
+  .no-js #primary { display:flex; grid-column:1/4; grid-row:2; justify-content:center; flex-wrap:wrap; font-size:.875rem; gap:0 1rem }
   .no-js .bar { height:auto }
 }
 @media(min-width:900px){
@@ -214,10 +214,41 @@ dialog p { color:var(--ink); margin:1.35rem auto; max-width:35ch }
   html { scroll-behavior:auto }
   *,*::before,*::after { animation:none!important; transition:none!important }
 }
-@media(max-width:620px){.base>a[href="#menu"],.base>a[href="#contacts"] { display:none }}
+@media(max-width:680px){
+  .base { gap:.7rem; flex-wrap:wrap; justify-content:space-between; padding-block:1.35rem }
+  .base .signature { width:100%; justify-content:center }
+}
 @media(min-width:900px){
   .reach { grid-template-columns:.92fr 1.08fr }
   .map-link { min-height:clamp(25rem,32vw,32rem) }
   .details { padding-left:2vw }
   address { margin-block:clamp(2rem,2.75vw,3rem) }
 }
+
+/* Guestbook */
+#primary [aria-current] { text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:1px }
+@media (min-width:900px) and (max-width:1080px) {
+  #primary { gap:1.2rem }
+}
+.guest-book { max-width:67rem; padding-block:var(--space) }
+.guest-intro { text-align:center; margin-bottom:clamp(2rem,4vw,4rem) }
+.guest-brand { color:var(--wine); display:inline-flex; align-items:baseline; gap:.3em; font:500 1.8rem var(--display); letter-spacing:-.05em; min-height:44px }
+.guest-brand i { font-size:.82em }
+.guest-intro h1 { font-size:clamp(3.35rem,8vw,7.8rem); margin:.6rem auto 1.6rem; letter-spacing:-.055em }
+.guest-intro p { width:min(100%,45ch); margin:0 auto .65rem; line-height:1.65; text-wrap:balance }
+.reviews { list-style:none; padding:0; border-top:1px solid var(--hairline) }
+.review { display:grid; gap:1rem; padding-block:clamp(2rem,3.8vw,3.75rem); border-bottom:1px solid var(--hairline) }
+.byline { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; color:var(--muted); font-size:var(--fine) }
+.byline h2 { font:600 1rem/1.5 var(--body); letter-spacing:0 }
+.stars { display:flex; gap:3px; width:100%; color:var(--wine) }
+.stars svg { width:1.125rem; height:1.125rem }
+.review-text blockquote { margin:0 0 .85rem; font:italic 500 clamp(1.9rem,3.25vw,3rem)/1.08 var(--display); color:var(--wine); letter-spacing:-.028em; text-wrap:balance }
+.review-text p { line-height:1.68; max-width:62ch; font-size:clamp(1rem,1.24vw,1.125rem) }
+.guest-end { text-align:center; padding-top:var(--space) }
+.guest-end .coast { margin-bottom:2rem }
+@media(min-width:700px) {
+  .review { grid-template-columns:24% 1fr; gap:3% }
+  .byline { flex-direction:column; align-items:flex-start; padding-top:.35rem }
+  .byline h2 { margin-top:.5rem; font-size:1.1rem }
+}
+@media(max-width:480px) { .guest-end .button { width:100%; max-width:21rem } }

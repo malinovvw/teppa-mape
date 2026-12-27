@@ -30,22 +30,23 @@ function copyButton(value, label, labels) {
 }
 
 function image(dish, {hero=false, first=false}={}) {
-  const {file, small, width, height, position} = dish.photo
+  const {file, small, width, height} = dish.photo
   const sizes = hero ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 1100px) 31vw, (min-width: 680px) 46vw, 92vw'
   const srcset = small ? `srcset="${small} 680w, ${file} ${width}w" sizes="${sizes}"` : ''
-  return `<img src="${file}" ${srcset} width="${width}" height="${height}" style="object-position:${position}" alt="" ${first?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`
+  return `<img class="crop-${dish.id}" src="${file}" ${srcset} width="${width}" height="${height}" alt="" ${first?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`
 }
 
-export function header(data) {
+export function header(data, home='') {
   const {brand,venue,labels:l} = data
   return `<header class="masthead">
     <div class="bar">
       <button class="nav-toggle circle" aria-controls="primary" aria-label="Открыть навигацию" aria-expanded="false">${icon('bars')}${icon('close')}</button>
-      <a class="brand-home" href="#top" aria-label="${brand.name} — на главную">${emblem(brand)}</a>
+      <a class="brand-home" href="${home || '#top'}" aria-label="${brand.name} — на главную">${emblem(brand)}</a>
       <nav id="primary" aria-label="Основная навигация">
-        <a href="#menu">${l.menu}</a>
+        <a href="${home}#menu">${l.menu}</a>
         ${bookingAction(data, 'nav-reserve', l.booking)}
-        <a href="#contacts">${l.contacts}</a>
+        ${data.reviews ? `<a href="reviews.html"${home?' aria-current="page"':''}>${l.reviews}</a>` : ''}
+        <a href="${home}#contacts">${l.contacts}</a>
       </nav>
       <a href="${telephone(venue)}" class="direct-line" aria-label="${l.call} ${venue.phone}">${icon('phone')}<span>${venue.phone}</span></a>
     </div>
@@ -180,10 +181,43 @@ export function contacts(data) {
   </section>`
 }
 
-export function footer({brand,labels:l}) {
+export function reviewsSection(data) {
+  const {brand,reviews:r,labels:l}=data
+  const stars=`<span class="stars" role="img" aria-label="5 из 5">${'<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l3.2 6.7 7.4 1-5.3 5.2 1.2 7.4-6.5-3.5-6.5 3.5 1.2-7.4-5.3-5.2 7.4-1z"/></svg>'.repeat(5)}</span>`
+  return `<div class="guest-book wrap">
+    <div class="guest-intro">
+      <a class="guest-brand" href="./">${brandType(brand)}</a>
+      <h1>${r.title}</h1>
+      <p>${r.intro}</p>
+      <a href="${r.source}" ${external} class="inline">${r.sourceLabel}</a>
+    </div>
+    <ul class="reviews">${r.items.map(item=>`
+      <li class="review">
+        <div class="byline">
+          ${stars}
+          <h2>${item.author}</h2>
+          ${item.date?`<span>${item.date}</span>`:''}
+        </div>
+        <div class="review-text">
+          <blockquote cite="${r.source}">«${item.quote}»</blockquote>
+          <p>${item.summary}</p>
+        </div>
+      </li>`).join('')}
+    </ul>
+    <div class="guest-end">
+      <img class="coast" src="${brand.art}" alt="" width="458" height="182">
+      <div class="actions">
+        ${bookingAction(data)}
+        <a href="./#menu" class="button secondary">${l.menuAction}</a>
+      </div>
+    </div>
+  </div>`
+}
+
+export function footer({brand,labels:l,reviews},home='') {
   return `<footer><div class="wrap base">
-    <a href="#top" class="signature" aria-label="${brand.name} — на главную">${emblem(brand)}<span>${brandType(brand)}</span></a>
-    <a href="#menu">${l.menu}</a><a href="#contacts">${l.contacts}</a>
+    <a href="${home || '#top'}" class="signature" aria-label="${brand.name} — на главную">${emblem(brand)}<span>${brandType(brand)}</span></a>
+    <a href="${home}#menu">${l.menu}</a>${reviews && !home ? `<a href="reviews.html">${l.reviews}</a>` : ''}<a href="${home}#contacts">${l.contacts}</a>
     <a href="#top">Наверх</a>
   </div></footer>`
 }

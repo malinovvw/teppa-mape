@@ -6,7 +6,7 @@ Local Git tag `restaurant-master-v1.0.0` preserves this working reference. Use t
 
 Reuse the components, accessible controls, responsive layouts and tests. Adapt the section order, palette, typography, illustration, photos, copy and booking flow to the new brief. Replace all venue details, including the map, source register, favicon, page metadata, package name and preview label. Remove unused restaurant assets. Verify business facts and links for the correct branch before showing the new site. Update the browser assertions for the new content and run both test suites.
 
-[Local preview](http://localhost:4173/) · [Design research and component guide](DESIGN.md) · [Editable content](content.json) · [Business sources](sources.json)
+[Website](https://malinovvw.github.io/teppa-mape/) · [Reviews](https://malinovvw.github.io/teppa-mape/reviews.html) · [Design research](DESIGN.md) · [Editable content](content.json) · [Business sources](sources.json) · [Security review](SECURITY-REVIEW.md)
 
 A Russian-language, mobile-first restaurant site for the existing project on проспект Куприна in Moscow. The requested display name is Terra & Mari. The map listing uses Teppa&Mape. The red shell and coastline are original decorative artwork.
 
@@ -20,17 +20,18 @@ npm start
 
 Open [localhost:4173](http://localhost:4173/). The server binds to 127.0.0.1 and exposes only public pages, styles, scripts and assets. It builds `index.html` on startup and rebuilds it when you refresh after saving `content.json`. Restart the server after changing the template modules. If a preview is already running, use the existing tab.
 
-For a standalone rebuild, run `npm run build`. The rendered site consists of `index.html`, `tokens.css`, `style.css`, `site.js` and `assets/`. Fonts and imagery load locally. No production service, analytics, external widget or build dependency is needed to view the result. No publication is included.
+Run `npm run build` to generate `docs/index.html`, `docs/reviews.html` and `docs/crops.css`. The GitHub Pages source is `main` with the `/docs` folder. Commit the generated files along with their sources before pushing. The build checks the public file list. The repository and history are public, so keep credentials and private material outside Git.
 
 ## Editing the restaurant
 
 1. Edit `brand` in [content.json](content.json) to change the name, short descriptor, emblem and decorative illustration. The header, wordmark, favicon, footer and map pin share those settings.
 2. Edit `venue` for the telephone, display hours, street, city, map link and booking method. Use an international number beginning with `+`. Keep `bookingUrl` set to `null` for a phone inquiry. A verified HTTPS reservation link switches all booking actions to that partner.
 3. Add dishes to `menu.dishes` using a unique lowercase `id`, a key from `categories`, the numeric price, display portion, optional short detail and local image. List the IDs to show in the carousel under `featured` in display order. A single category or a single featured photo automatically hides the unneeded controls.
-4. Save full-size photos in `assets/`. Enter their real pixel width and height in `photo`. The optional `small` field points to a 680-pixel-wide version. Adjust `position` with CSS percentages such as `50% 45%` for the crop. Keep original photo URLs and their publication evidence in [sources.json](sources.json).
+4. Save photos in `docs/assets/` and use paths beginning with `assets/` in content. Enter the width and height in `photo`. The optional `small` field points to a 680-pixel-wide version. Adjust `position` with CSS percentages such as `50% 45%`. Keep original URLs and evidence in [sources.json](sources.json).
 5. Replace the street map for each restaurant or omit `mapImage`. The pin points at the exact center of the image. Keep the corresponding credit and license link with the map. This venue’s SVG was drawn from [OpenStreetMap data](https://www.openstreetmap.org/copyright) and centers on [the building](https://www.openstreetmap.org/relation/19085380). The entrance has not been established.
-6. Change the palette, fonts, margins, spacing and control sizing in [tokens.css](tokens.css). Replace the artwork colors in the new SVGs to match. The [components](src/components.mjs) and [interaction logic](site.js) are separate from the business data. The interface and number formatting currently target Russian-speaking guests.
-7. Refresh the browser and rerun the checks below. Changes made directly to the generated HTML will be replaced on rebuild.
+6. Change the palette, fonts, margins and control sizing in [tokens.css](docs/tokens.css). Update artwork colors to match. The [components](src/components.mjs) and [interaction logic](docs/site.js) are separate from the business data. Update `publicFiles` in [build.mjs](build.mjs) when replacing font files.
+7. Verify each review in the [Yandex Maps widget](https://yandex.ru/maps-reviews-widget/106854319655?comments) for this branch. Edit `reviews.items` for verified five-star entries. Include a short quote and an accurate third-person summary. Omit dates that are only relative. This is a curated snapshot, so check the originals again before updating it. The page links to the full feed.
+8. Refresh the browser and rerun the checks below. Direct edits to generated HTML will be replaced on rebuild.
 
 ## Verification and limits
 
@@ -52,8 +53,8 @@ npm run test:browser
 
 The build suite covers escaping, validation, missing or duplicate values, alternate booking modes, optional maps and menu variants. The Chrome suite checks the current phone-based site, including touch gestures, arrow keys, focus restoration, filtering, local assets, phone and map destinations, and HTML fallback. It intercepts clipboard writes and blocks external page requests. The browser suite assumes the current font pair, menu shape and phone dialog. Review those assertions when switching providers or changing the design.
 
-The latest run tested 11 viewports, from 320 × 568 to 1920 × 1080, including 844 × 390 landscape. Automated axe checks cover the home page and both dialogs at 390 × 844 and 1440 × 900. Screenshots and the [machine-readable test report](work/qa/report.json) are under `work/qa/`. These checks do not confirm a real phone connection, current table availability or third-party site uptime.
+The Chrome suite covers 11 viewports from 320 × 568 to 1920 × 1080, including 844 × 390 landscape. Automated axe checks cover the home page, reviews and both dialogs at 390 × 844 and 1440 × 900. Local screenshots and the report are under `work/qa/`. These checks do not confirm a real phone connection, current table availability or third-party site uptime.
 
 ## Credits
 
-[Manrope](assets/fonts/manrope-OFL.txt) and [Cormorant Garamond](assets/fonts/cormorantgaramond-OFL.txt) are locally hosted with their SIL Open Font Licenses. Street data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Restaurant imagery is attributed in the source register. Confirm publication rights before distribution. The project’s earlier prototype credited [Unslop](https://heydamir.design/unslop) by Damir Sokolovsky under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Manrope](docs/assets/fonts/manrope-OFL.txt) and [Cormorant Garamond](docs/assets/fonts/cormorantgaramond-OFL.txt) are locally hosted with their SIL Open Font Licenses. Street data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Restaurant imagery is attributed in the source register. The project’s earlier prototype credited [Unslop](https://heydamir.design/unslop) by Damir Sokolovsky under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
