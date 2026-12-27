@@ -64,8 +64,8 @@
     "widget": "https://yandex.ru/maps-reviews-widget/106854319655?comments",
     "listing": "https://yandex.ru/maps/org/teppa_mape/106854319655/reviews/",
     "selection": "Each of the five individual comments had exactly five full stars and no half or empty stars. The aggregate rating was not used for selection.",
-    "widgetOrder": ["Гусейн Ш.", "Екатерина Н.", "Коля Ж.", "Зульфия Г.", "Ольга М."],
-    "presentation": "Short excerpts and editorial summaries. Surnames shortened, typography normalized. Only dates shown as a day and month were retained. No inferred year or relative date. The widget links to the branch review feed without per-review links."
+    "widgetOrder": ["Гусейн Шарипов", "Екатерина Негребецких", "Коля Ж.", "Зульфия Гусейнова", "Ольга М."],
+    "presentation": "Verbatim excerpts and original display names, including initials where used by the author. Only dates shown as a day and month are retained. The source widget links to the branch review feed without per-review links."
   },
   "review": {
     "date": "2026-12-26",

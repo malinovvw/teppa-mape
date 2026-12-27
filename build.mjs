@@ -1,6 +1,6 @@
 import {readFileSync, writeFileSync, existsSync, readdirSync, lstatSync} from 'node:fs'
 import {fileURLToPath, pathToFileURL} from 'node:url'
-import {header, intro, menuSection, booking, contacts, footer, reviewsSection, escapeContent} from './src/components.mjs'
+import {header, intro, menuSection, booking, contacts, footer, reviewsSection, reviewPreview, escapeContent} from './src/components.mjs'
 
 const root = new URL('./',import.meta.url)
 export const publicDir = new URL('docs/', root)
@@ -28,12 +28,12 @@ export function validate(data) {
   check(link(venue.mapUrl) && link(menu.source), 'Set HTTPS menu and map links')
   if (reviews) {
     const text = s=>typeof s==='string' && s.trim().length>0
-    check([labels.reviews,reviews.title,reviews.intro,reviews.sourceLabel].every(text),'Missing review page text')
+    check([labels.reviews,reviews.title,reviews.intro,reviews.sourceLabel,reviews.moreLabel].every(text),'Missing review page text')
     check(/^https:\/\/yandex\.ru\/maps\/org\/[\w-]+\/\d+\/$/.test(venue.mapUrl) &&
       reviews.source===venue.mapUrl+'reviews/', 'Use the Yandex review feed for this venue')
     check(Array.isArray(reviews.items) && reviews.items.length,'Missing verified reviews')
     for (const review of reviews.items) {
-      check(review.rating===5 && [review.author,review.quote,review.summary].every(text) &&
+      check(review.rating===5 && [review.author,review.quote].every(text) &&
         (review.date===undefined || text(review.date)), 'Expected a complete five-star review')
     }
   }
@@ -98,7 +98,7 @@ export function render(raw, page='home') {
   <a class="skip" href="#main">К содержимому</a>
   ${header(data,home)}
   <main id="main">
-    ${isReviews ? reviewsSection(data) : [intro(data),menuSection(data),contacts(data)].join('\n    ')}
+    ${isReviews ? reviewsSection(data) : [intro(data),menuSection(data),reviewPreview(data),contacts(data)].join('\n    ')}
   </main>
   ${footer(data,home)}
   ${booking(data)}

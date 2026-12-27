@@ -46,6 +46,6 @@ The implementation starts with a single-column mobile layout. At 680 px the menu
 - `contacts` renders structured contact information plus an optional `mapBlock`. The image is local, with a centered pin, a directions link and visible attribution.
 - `footer` uses the same emblem, name and anchor targets as the header.
 
-The live restaurant also has a guestbook. The shared navigation, phone booking and footer work on both pages. Five-star excerpts use the italic display face, with their summaries in Manrope. Small screens stack the author and rating above each review. The desktop layout puts them in a separate column.
+The homepage places `reviewPreview` between the menu and contacts. The first three excerpts sit on a wine background, stacked on phones and side by side on larger screens. The preview and `reviewsSection` share `guestQuotes`, which pairs each italic Cormorant Garamond quotation with the reviewer’s original display name in Manrope. The full page includes available dates and links to Yandex Maps.
 
 Replace content in [content.json](content.json), change the palette and type settings in [tokens.css](docs/tokens.css), then review the [testing and editing guide](README.md).

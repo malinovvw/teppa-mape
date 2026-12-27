@@ -15,7 +15,7 @@ This review covers the published application’s source, the files selected for 
 | 7 · Registration roles | No registration | Visitors have no privileged application roles. |
 | 8 · Promotions | No redemption | The site maintains no balances, coupons or redemption state. |
 | 9 · AI uploads | No uploads or AI processing | Restaurant assets are selected at build time. |
-| 10 · Displaying guest text | Applies | [Templates](src/components.mjs) escape the content before insertion. Quotes and summaries are plain text. The review source must match the configured Yandex branch. The client clones prebuilt elements and writes status messages using textContent. |
+| 10 · Displaying guest text | Applies | [Templates](src/components.mjs) escape the content before insertion. Quotes and display names are plain text. The review source must match the configured Yandex branch. The client clones prebuilt elements and writes status messages using textContent. |
 | 11 · Publication scope | Applies | The original publishing source was the repository root. Pages now uses [docs/](docs/). The [build](build.mjs) checks the selected assets, files and folders and rejects unexpected entries. The preview serves that same file list. |
 | 12 · Database | No database | No Firebase, Supabase or other database connection is used. |
 

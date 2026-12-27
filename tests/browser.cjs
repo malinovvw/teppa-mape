@@ -46,6 +46,12 @@ async function screen(browser,width,height) {
   })
   const at=s=>p.locator(s)
   const click=s=>at(s).click()
+  const checkReviews=async items=>{
+    assert.deepEqual(await at('.review blockquote').allTextContents(),items.map(r=>'«'+r.quote+'»'))
+    assert.deepEqual(await at('.review-author').allTextContents(),items.map(r=>r.author))
+    assert.equal(await at('.review .stars svg').count(),items.length*5)
+    assert.equal(await at('.review blockquote[cite="'+data.reviews.source+'"]').count(),items.length)
+  }
   const shot=async label=>{if(full)await p.screenshot({path:'work/qa/'+size+'-'+label+'.png'})}
   const move=s=>p.evaluate(s=>document.querySelector(s).scrollIntoView({block:'start'}),s)
   try {
@@ -77,6 +83,9 @@ async function screen(browser,width,height) {
       assert.equal((await row.locator('.price').innerText()).replace(/\D/g,''),String(d.price))
     }
     await shot('home')
+    assert.equal(await at('#menu + #reviews + #contacts').count(),1)
+    assert.equal(await at('#reviews .review').count(),3)
+    await checkReviews(data.reviews.items.slice(0,3))
     if(full) {
       await p.screenshot({path:'work/qa/'+size+'-page.png',fullPage:true})
       await accessibility(p,size+' home')
@@ -171,12 +180,18 @@ async function screen(browser,width,height) {
     await click('.brand-home')
     assert(p.url().endsWith('#top'))
     assert.equal(await p.evaluate(()=>window.scrollY),0)
-    if(mobile) await click('.nav-toggle')
-    await click('#primary a[href="reviews.html"]')
+    if(full) {
+      await at('.guest-preview').screenshot({path:'work/qa/'+size+'-preview.png'})
+      await at('.guest-preview .inline').focus()
+      await p.keyboard.press('Enter')
+    } else {
+      if(mobile) await click('.nav-toggle')
+      await click('#primary a[href="reviews.html"]')
+    }
     await p.waitForURL(base+'reviews.html')
     await p.evaluate(()=>document.fonts.ready.then(()=>true))
-    assert.equal(await at('.reviews .review').count(),data.reviews.items.length)
-    assert.equal(await at('.stars svg').count(),data.reviews.items.length*5)
+    assert.equal(await at('.reviews .review').count(),5)
+    await checkReviews(data.reviews.items)
     assert.equal(await at('.guest-intro .inline').getAttribute('href'),data.reviews.source)
     assert(await p.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth))
     assert.equal(await at('meta[http-equiv="Content-Security-Policy"]').count(),1)
@@ -215,7 +230,8 @@ async function run(){
     assert(await p.locator('#primary').isVisible())
     assert.equal(await p.locator('.dish:visible').count(),menu.dishes.length)
     assert((await p.locator('.identity .primary').getAttribute('href')).startsWith('tel:'))
-    await p.locator('#primary a[href="reviews.html"]').click()
+    assert.equal(await p.locator('#reviews .review:visible').count(),3)
+    await p.locator('#reviews a[href="reviews.html"]').click()
     assert.equal(await p.locator('.review').count(),data.reviews.items.length)
     assert.equal((await p.request.get(base+'content.json')).status(),404)
     assert.equal((await p.request.get(base+'work/preview.log')).status(),404)

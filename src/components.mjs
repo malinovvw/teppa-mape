@@ -181,9 +181,36 @@ export function contacts(data) {
   </section>`
 }
 
+function guestQuotes({source,items}, compact=false) {
+  const stars=`<span class="stars" role="img" aria-label="5 из 5">${'<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l3.2 6.7 7.4 1-5.3 5.2 1.2 7.4-6.5-3.5-6.5 3.5 1.2-7.4-5.3-5.2 7.4-1z"/></svg>'.repeat(5)}</span>`
+  const selected = compact ? items.slice(0,3) : items
+  return `<ul class="reviews">${selected.map(item=>`
+      <li class="review">
+        <figure>
+          <blockquote cite="${source}">«${item.quote}»</blockquote>
+          <figcaption class="byline">
+            ${stars}
+            <span class="review-author">${item.author}</span>
+            ${!compact && item.date ? `<span class="review-date">${item.date}</span>` : ''}
+          </figcaption>
+        </figure>
+      </li>`).join('')}
+    </ul>`
+}
+
+export function reviewPreview({reviews}) {
+  if (!reviews) return ''
+  return `<section class="guest-preview" id="reviews" aria-labelledby="guest-heading">
+    <div class="wrap">
+      <h2 id="guest-heading">${reviews.title}</h2>
+      ${guestQuotes(reviews,true)}
+      <a class="inline" href="reviews.html">${reviews.moreLabel}</a>
+    </div>
+  </section>`
+}
+
 export function reviewsSection(data) {
   const {brand,reviews:r,labels:l}=data
-  const stars=`<span class="stars" role="img" aria-label="5 из 5">${'<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l3.2 6.7 7.4 1-5.3 5.2 1.2 7.4-6.5-3.5-6.5 3.5 1.2-7.4-5.3-5.2 7.4-1z"/></svg>'.repeat(5)}</span>`
   return `<div class="guest-book wrap">
     <div class="guest-intro">
       <a class="guest-brand" href="./">${brandType(brand)}</a>
@@ -191,19 +218,7 @@ export function reviewsSection(data) {
       <p>${r.intro}</p>
       <a href="${r.source}" ${external} class="inline">${r.sourceLabel}</a>
     </div>
-    <ul class="reviews">${r.items.map(item=>`
-      <li class="review">
-        <div class="byline">
-          ${stars}
-          <h2>${item.author}</h2>
-          ${item.date?`<span>${item.date}</span>`:''}
-        </div>
-        <div class="review-text">
-          <blockquote cite="${r.source}">«${item.quote}»</blockquote>
-          <p>${item.summary}</p>
-        </div>
-      </li>`).join('')}
-    </ul>
+    ${guestQuotes(r)}
     <div class="guest-end">
       <img class="coast" src="${brand.art}" alt="" width="458" height="182">
       <div class="actions">

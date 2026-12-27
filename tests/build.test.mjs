@@ -81,11 +81,28 @@ test('directions stay available when the optional map image is omitted', () => {
 test('review text is escaped and only the branch feed is linked',()=>{
   const data = fixture()
   data.reviews.items[0].quote='A & B <C>'
+  data.reviews.items[0].author='D <E>'
+  for (const page of ['home','reviews']) {
+    const markup=render(data,page)
+    assert.ok(markup.includes('«A &amp; B &lt;C&gt;»'))
+    assert.ok(markup.includes('D &lt;E&gt;'))
+  }
   const html=render(data,'reviews')
-  assert.ok(html.includes('A &amp; B &lt;C&gt;'))
   assert.ok(html.includes('href="'+data.venue.mapUrl+'reviews/"'))
   assert.ok(!html.includes('class="gallery"'))
   assert.ok(html.includes('aria-current="page"'))
+})
+
+test('the preview follows review order and disappears without guest reviews',()=>{
+  const data=fixture()
+  data.reviews.items.reverse()
+  const html=render(data)
+  for (const [i,entry] of data.reviews.items.entries()) {
+    assert.equal(html.includes('«'+entry.quote+'»'),i<3)
+    assert.equal(html.includes(entry.author),i<3)
+  }
+  delete data.reviews
+  assert.doesNotMatch(render(data),/guest-preview|reviews\.html/)
 })
 
 test('the public file list excludes working data and source files',()=>{
@@ -97,6 +114,9 @@ test('the public file list excludes working data and source files',()=>{
 for (const [problem, change] of Object.entries({
   'missing language': d => delete d.lang,
   'missing label': d => delete d.labels.reserve,
+  'missing review link text': d => delete d.reviews.moreLabel,
+  'missing review author': d => delete d.reviews.items[0].author,
+  'missing review quote': d => delete d.reviews.items[0].quote,
   'review for a different venue': d => d.reviews.source='https://yandex.ru/maps/org/other/123/reviews/',
   'non-five-star review': d => d.reviews.items[0].rating=4,
   'unknown review rating': d => delete d.reviews.items[0].rating,

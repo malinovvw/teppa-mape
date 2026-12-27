@@ -230,25 +230,51 @@ dialog p { color:var(--ink); margin:1.35rem auto; max-width:35ch }
 @media (min-width:900px) and (max-width:1080px) {
   #primary { gap:1.2rem }
 }
+.reviews { list-style:none; padding:0 }
+.review blockquote { margin:0; font:italic 500 clamp(1.9rem,3.25vw,3rem)/1.08 var(--display); letter-spacing:-.025em; text-wrap:balance }
+.byline { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .875rem; font-size:var(--fine) }
+.review-author { font-weight:600 }
+.review-date { color:var(--muted) }
+.stars { display:flex; gap:.15em }
+.stars svg { width:1em; height:1em }
+
+.guest-preview { background:var(--wine); color:var(--light); padding-block:clamp(2rem,3.8vw,3.5rem) }
+.guest-preview .wrap { display:grid; gap:1.35rem }
+.guest-preview h2 { font-size:clamp(2.7rem,4.2vw,4.5rem); color:inherit }
+.guest-preview .inline { color:inherit; justify-self:start }
+.guest-preview :focus-visible { outline-color:var(--light) }
+.guest-preview ::selection { background:var(--paper); color:var(--wine) }
+.guest-preview .reviews { display:grid; gap:1.25rem }
+.guest-preview .review + .review { border-top:1px solid #fffaf14d; padding-top:1.25rem }
+.guest-preview figure { height:100%; display:flex; flex-direction:column; gap:.75rem }
+.guest-preview blockquote { flex:1; font-size:clamp(1.6rem,2.2vw,2.25rem); line-height:1.12 }
+@media(min-width:700px) {
+  .guest-preview .wrap { grid-template-columns:1fr auto; row-gap:clamp(1.75rem,2.6vw,2.75rem) }
+  .guest-preview .inline { grid-area:1/2; align-self:end }
+  .guest-preview .reviews { grid-column:1/-1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4vw }
+  .guest-preview .review + .review { border:0; padding:0 }
+  .guest-preview figure { gap:1.35rem }
+}
+@media(min-width:700px) and (max-width:1023px) {
+  .guest-preview .byline { align-items:flex-start; flex-direction:column }
+}
+
 .guest-book { max-width:67rem; padding-block:var(--space) }
 .guest-intro { text-align:center; margin-bottom:clamp(2rem,4vw,4rem) }
 .guest-brand { color:var(--wine); display:inline-flex; align-items:baseline; gap:.3em; font:500 1.8rem var(--display); letter-spacing:-.05em; min-height:44px }
 .guest-brand i { font-size:.82em }
 .guest-intro h1 { font-size:clamp(3.35rem,8vw,7.8rem); margin:.6rem auto 1.6rem; letter-spacing:-.055em }
 .guest-intro p { width:min(100%,45ch); margin:0 auto .65rem; line-height:1.65; text-wrap:balance }
-.reviews { list-style:none; padding:0; border-top:1px solid var(--hairline) }
-.review { display:grid; gap:1rem; padding-block:clamp(2rem,3.8vw,3.75rem); border-bottom:1px solid var(--hairline) }
-.byline { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; color:var(--muted); font-size:var(--fine) }
-.byline h2 { font:600 1rem/1.5 var(--body); letter-spacing:0 }
-.stars { display:flex; gap:3px; width:100%; color:var(--wine) }
-.stars svg { width:1.125rem; height:1.125rem }
-.review-text blockquote { margin:0 0 .85rem; font:italic 500 clamp(1.9rem,3.25vw,3rem)/1.08 var(--display); color:var(--wine); letter-spacing:-.028em; text-wrap:balance }
-.review-text p { line-height:1.68; max-width:62ch; font-size:clamp(1rem,1.24vw,1.125rem) }
+.guest-book .reviews { border-top:1px solid var(--hairline) }
+.guest-book figure { display:grid; gap:1.25rem; padding-block:clamp(1.75rem,3vw,3rem); border-bottom:1px solid var(--hairline) }
+.guest-book blockquote,.guest-book .stars { color:var(--wine) }
+.guest-book .stars { width:100%; font-size:1rem }
+.guest-book .review-author { font-size:1rem }
 .guest-end { text-align:center; padding-top:var(--space) }
 .guest-end .coast { margin-bottom:2rem }
 @media(min-width:700px) {
-  .review { grid-template-columns:24% 1fr; gap:3% }
-  .byline { flex-direction:column; align-items:flex-start; padding-top:.35rem }
-  .byline h2 { margin-top:.5rem; font-size:1.1rem }
+  .guest-book figure { grid-template-columns:28% 1fr; gap:4%; align-items:center }
+  .guest-book .byline { grid-area:1/1; flex-direction:column; align-items:flex-start }
+  .guest-book .review-author { font-size:1.1rem }
 }
 @media(max-width:480px) { .guest-end .button { width:100%; max-width:21rem } }
